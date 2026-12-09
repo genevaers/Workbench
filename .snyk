@@ -1,0 +1,27 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+
+ignore:
+  SNYK-JAVA-ORGANTLR-17753920:
+    - '*':
+        reason: >
+          No fix available upstream. ANTLR4 4.13.2 is the latest release and
+          all versions are flagged vulnerable with no fixedIn version reported
+          by Snyk. ANTLR4 is used only at build time (grammar code generation)
+          and not at runtime in the deployed product.
+  SNYK-JAVA-ORGANTLR-17753953:
+    - '*':
+        reason: >
+          No fix available upstream. ANTLR4 4.13.2 is the latest release and
+          all versions are flagged vulnerable with no fixedIn version reported
+          by Snyk. ANTLR4 is used only at build time (grammar code generation)
+          and not at runtime in the deployed product.
+  SNYK-JAVA-ORGANTLR-17753960:
+    - '*':
+        reason: >
+          No fix available upstream. ANTLR4 4.13.2 is the latest release and
+          all versions are flagged vulnerable with no fixedIn version reported
+          by Snyk. ANTLR4 is used only at build time (grammar code generation)
+          and not at runtime in the deployed product.
+
+patch: {}
