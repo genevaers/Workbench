@@ -13,9 +13,17 @@
 # KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
-#build the properties file
-#and copy the DB2 jars to the WE lib if needed
-echo updating RCApps version from $1 to $2
-sed -i -e "s/$1/$2/" configBuild.sh
+# Update the RCA version across all files that reference it.
+# Usage: ./updateRcappsVersionFromTo.sh <old-version> <new-version>
+# Example: ./updateRcappsVersionFromTo.sh 4.1.0_RC27 4.1.0_RC28
+echo "Updating RCApps version from $1 to $2"
+
+# 1. Update the single source of truth
+echo "$2" > RCAPPS_VERSION
+
+# 2. Update the static classpath files (build.properties.base and MANIFEST.MF)
+#    configBuild.sh no longer hardcodes the version so does not need updating
 sed -i -e "s/rcapps-$1/rcapps-$2/" build.properties.base
 sed -i -e "s/rcapps-$1/rcapps-$2/" ../plugins/genevagui/META-INF/MANIFEST.MF
+
+echo "Done. Commit RCAPPS_VERSION, build.properties.base, and MANIFEST.MF."

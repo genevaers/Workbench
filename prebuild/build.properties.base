@@ -22,5 +22,5 @@ bin.includes = plugin.xml,\
                lib/ccb2lr.jar, \
                lib/commons-csv-1.10.0.jar, \
                lib/rcapps-4.1.0_RC27-jar-with-dependencies.jar, \
-               lib/postgresql-42.7.14.jar, \
+               lib/postgresql-42.7.15.jar, \
                lib/bcprov-jdk18on-1.87.jar, \
