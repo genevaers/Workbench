@@ -15,6 +15,13 @@
 # under the License.
 #build the properties file
 #and copy the DB2 jars to the WE lib if needed
+
+# Read the required RCA version from the single source of truth.
+# To update: change prebuild/RCAPPS_VERSION then run prebuild/updateRcappsVersionFromTo.sh
+RCAPPS_VER=$(cat prebuild/RCAPPS_VERSION)
+RCAPPS_JAR="rcapps-${RCAPPS_VER}-jar-with-dependencies.jar"
+echo "RCA version: ${RCAPPS_VER}"
+
 GENEVAGUI="plugins/genevagui"
 rm $GENEVAGUI/build.properties
 rm -rf $GENEVAGUI/lib
@@ -27,11 +34,11 @@ if [[ ! -z "$GERS_JARS" ]]; then
     cp $GERS_JARS/db2jcc4.jar $GENEVAGUI/lib/
     cp $GERS_JARS/db2jcc_license_cu.jar $GENEVAGUI/lib/
     cp $GERS_JARS/db2jcc_license_cisuz.jar $GENEVAGUI/lib/
-else 
+else
     echo "*******************************"
     echo "Building a Postgres only version"
     echo "*******************************"
-fi 
+fi
 echo "Copy the appchooser"
-cp ../Run-Control-Apps/RCApps/target/rcapps-4.1.0_RC27-jar-with-dependencies.jar $GENEVAGUI/lib/
+cp ../Run-Control-Apps/RCApps/target/${RCAPPS_JAR} $GENEVAGUI/lib/
 cat prebuild/build.properties.end >> $GENEVAGUI/build.properties
